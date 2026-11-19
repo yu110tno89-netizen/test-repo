@@ -25,7 +25,7 @@ MAP_TEXT = [
 #  @    #
 #       #
 #########""",
-    """##########
+    """##########77
 #        #
 #  ..    #
 #  $$    #
@@ -156,7 +156,13 @@ def apply_move(board, direction_key):
     # board["past"].append((board["hero"], board["crates"].copy()))
     # board["hero"] = 移動先の座標
     # board["steps"] += 1
-    return False
+    destination = next_position(board["hero"], vector)
+    if not in_field(board, destination):
+        return False
+    board["past"].append((board["hero"], board["crates"].copy()))
+    board["hero"] = destination
+    board["steps"] += 1
+    return True
 
 
 def step_back(board):
