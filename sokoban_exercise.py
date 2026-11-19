@@ -129,7 +129,12 @@ def push_crate(board, crate_position, vector):
     デモ版の辞書キー boxes と、演習版の crates は異なる。
     """
     # TODO 3: 箱の行き先を調べ、移動可能なら crates を更新する
-    return False
+    pushed_to = next_position(crate_position, vector)
+    if not can_enter(board, pushed_to) or pushed_to in board["crates"]:
+        return False
+    board["crates"].remove(crate_position)
+    board["crates"].add(pushed_to)
+    return True
 
 
 def apply_move(board, direction_key):
@@ -159,7 +164,11 @@ def apply_move(board, direction_key):
     destination = next_position(board["hero"], vector)
     if not can_enter(board, destination):
         return False
-    board["past"].append((board["hero"], board["crates"].copy()))
+    before = (board["hero"], board["crates"].copy())
+    if destination in board["crates"]:
+        if not push_crate(board, destination, vector):
+            return False
+    board["past"].append(before)
     board["hero"] = destination
     board["steps"] += 1
     return True
